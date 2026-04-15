@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 6px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Đăng ký tài khoản</h2>
+
+<form th:action="@{/register}" th:object="${user}" method="post">
+    <div class="form-group">
+        <label>Username:</label><br>
+        <input type="text" th:field="*{username}">
+        <div class="error"
+             th:if="${#fields.hasErrors('username')}"
+             th:errors="*{username}">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Password:</label><br>
+        <input type="password" th:field="*{password}">
+        <div class="error"
+             th:if="${#fields.hasErrors('password')}"
+             th:errors="*{password}">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Confirm Password:</label><br>
+        <input type="password" th:field="*{confirmPassword}">
+        <div class="error"
+             th:if="${#fields.hasErrors('confirmPassword')}"
+             th:errors="*{confirmPassword}">
+        </div>
+    </div>
+
+    <button type="submit">Đăng ký</button>
+
+</form>
+
+</body>
+</html>
